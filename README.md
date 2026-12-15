@@ -10,6 +10,7 @@ watchapp  →  Pebble app  →  Pebble Health Bridge  →  Health Connect  →  
 - **Works offline:** entries made without a phone are kept on the watch and sent later with their original time.
 - **Corrections:** an amount can be taken back, and the record in Health Connect shrinks or disappears.
 - **No duplicates:** repeated deliveries are recognised.
+- **8 languages:** English, German, French, Spanish, Italian, Portuguese, Simplified and Traditional Chinese. Corrections from native speakers are welcome.
 - **Private:** the app has no internet permission, only writes, and asks before a new watchapp may write.
 
 First supported watchapp: [AquaCave](https://github.com/semagess/Pebble_AquaCave), a water tracker.
