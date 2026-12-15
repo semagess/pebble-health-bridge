@@ -44,6 +44,8 @@ Steps, heart rate, sleep and workouts recorded by the watch itself do not need t
 
 `"required": false` matters: without it, the Pebble app shows an error to everyone who has not installed the bridge.
 
+**Build with the Pebble SDK, not with CloudPebble.** As of December 2026, CloudPebble drops `companionApp` when it imports a project, and nothing would ever reach the bridge. `pebble build` keeps it. To check a finished app, unzip the `.pbw` and look for `companionApp` in `appinfo.json`. AquaCave builds on GitHub Actions, see its [workflow](https://github.com/semagess/Pebble_AquaCave/blob/main/.github/workflows/build.yml).
+
 **3.** Log data:
 
 ```c
