@@ -71,6 +71,11 @@ int main(int argc, char **argv) {
   connected = false; persist_fails = true;  // storage full: falls back to a session
   assert(health_bridge_add(HB_HYDRATION, 1) && s_count == 0);
 
+  connected = true; persist_fails = false;  // a correction for an earlier time keeps that time
+  assert(health_bridge_subtract_at(HB_HYDRATION, 50, 1800000000));
+  const HbItem *last = (const HbItem *)(sent + sent_len - 24);
+  assert(last->op_flags == HB_OP_SUB && last->end == 1800000000u && last->value == 50);
+
   for (size_t a = 0; a < sent_len; a += 24)
     for (size_t b = a + 24; b < sent_len; b += 24) assert(memcmp(sent + a, sent + b, 24) != 0);
 

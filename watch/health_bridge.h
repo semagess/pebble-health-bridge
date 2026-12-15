@@ -52,6 +52,9 @@ bool health_bridge_add(HealthBridgeType type, int32_t value);
 // same day. For amounts and counts only (1-3 and 30-36).
 bool health_bridge_subtract(HealthBridgeType type, int32_t value);
 
+// The same for an earlier time, which decides the day that is corrected.
+bool health_bridge_subtract_at(HealthBridgeType type, int32_t value, time_t end);
+
 // Log a value with its own time, duration or second value.
 bool health_bridge_log(const HealthBridgeEntry *entry);
 

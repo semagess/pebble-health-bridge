@@ -66,6 +66,8 @@ health_bridge_log(&(HealthBridgeEntry){      // 30 minutes of exercise that end 
   .type = HB_EXERCISE, .value = 79 /* EXERCISE_TYPE_WALKING */, .duration_s = 30 * 60 });
 ```
 
+If people press a button several times for one drink, add the presses up and log the total once. Otherwise every press becomes its own record. AquaCave sends one record per minute, like its own history.
+
 No permission, message key or JavaScript is needed, and PebbleKit JS keeps working next to it. A watchapp can name only one companion that receives data, the first one in `apps` that is installed.
 
 Watchapps without C code can send the same data in an AppMessage. See [docs/PROTOCOL.md](docs/PROTOCOL.md).

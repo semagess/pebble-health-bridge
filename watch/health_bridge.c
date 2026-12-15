@@ -104,5 +104,9 @@ bool health_bridge_add(HealthBridgeType type, int32_t value) {
 }
 
 bool health_bridge_subtract(HealthBridgeType type, int32_t value) {
-  return log_item(HB_OP_SUB, &(HealthBridgeEntry){ .type = type, .value = value });
+  return health_bridge_subtract_at(type, value, 0);
+}
+
+bool health_bridge_subtract_at(HealthBridgeType type, int32_t value, time_t end) {
+  return log_item(HB_OP_SUB, &(HealthBridgeEntry){ .type = type, .value = value, .end = end });
 }
