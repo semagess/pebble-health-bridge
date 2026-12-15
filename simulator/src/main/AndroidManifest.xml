@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <queries>
-        <package android:name="io.github.semagess.healthbridge" />
+        <package android:name="de.gessm.healthbridge" />
     </queries>
 
     <application

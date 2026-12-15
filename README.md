@@ -37,7 +37,7 @@ Steps, heart rate, sleep and workouts recorded by the watch itself do not need t
   "android": {
     "url": "https://github.com/semagess/pebble-health-bridge/releases",
     "required": false,
-    "apps": [{ "package": "io.github.semagess.healthbridge" }]
+    "apps": [{ "package": "de.gessm.healthbridge" }]
   }
 }
 ```

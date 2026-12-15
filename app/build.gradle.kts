@@ -7,7 +7,7 @@ plugins {
 val signingStore: String? = System.getenv("SIGNING_STORE_FILE")
 
 android {
-    namespace = "io.github.semagess.healthbridge"
+    namespace = "de.gessm.healthbridge"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // Watchapps name this id in their package.json. Changing it breaks every one of them.
-        applicationId = "io.github.semagess.healthbridge"
+        applicationId = "de.gessm.healthbridge"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
