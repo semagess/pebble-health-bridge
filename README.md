@@ -1,0 +1,125 @@
+# Pebble Health Bridge
+
+Send health data from any Pebble watchapp to Android's Health Connect, and from there to Google Health and other apps.
+
+```
+watchapp  →  Pebble app  →  Pebble Health Bridge  →  Health Connect  →  Google Health
+```
+
+- **For watchapp developers:** copy two C files, add a few lines to `package.json`, call `health_bridge_add(HB_HYDRATION, 250)`.
+- **Works offline:** entries made without a phone are kept on the watch and sent later with their original time.
+- **Corrections:** an amount can be taken back, and the record in Health Connect shrinks or disappears.
+- **No duplicates:** repeated deliveries are recognised.
+- **Private:** the app has no internet permission, only writes, and asks before a new watchapp may write.
+
+First supported watchapp: [AquaCave](https://github.com/semagess/Pebble_AquaCave), a water tracker.
+
+## Install
+
+Requires Android 9 or later, Health Connect (built into Android 14 and later) and a current version of the [Pebble app](https://github.com/coredevices/mobileapp).
+
+1. Download the APK from [Releases](https://github.com/semagess/pebble-health-bridge/releases) and install it.
+2. Open Pebble Health Bridge and allow writing to Health Connect.
+3. Log something in a supported watchapp. If the Pebble app asks whether the watchapp may use the bridge, allow it.
+4. Open Pebble Health Bridge again and allow the watchapp.
+5. In the Google Health app, open **Connections**, then **Partner apps**, set up the sync with Health Connect and select the data types.
+
+Steps, heart rate, sleep and workouts recorded by the watch itself do not need this bridge. The Pebble app has its own setting, *Sync to Health Connect*.
+
+## Add it to your watchapp
+
+**1.** Copy [`watch/health_bridge.h`](watch/health_bridge.h) and [`watch/health_bridge.c`](watch/health_bridge.c) into `src/c/`.
+
+**2.** Name the bridge in the `pebble` section of `package.json`:
+
+```json
+"companionApp": {
+  "android": {
+    "url": "https://github.com/semagess/pebble-health-bridge/releases",
+    "required": false,
+    "apps": [{ "package": "io.github.semagess.healthbridge" }]
+  }
+}
+```
+
+`"required": false` matters: without it, the Pebble app shows an error to everyone who has not installed the bridge.
+
+**3.** Log data:
+
+```c
+#include "health_bridge.h"
+
+#define PERSIST_KEY_HEALTH_BRIDGE 110   // any key your app does not use
+
+static void init(void) {
+  health_bridge_init(PERSIST_KEY_HEALTH_BRIDGE);
+  // ...
+}
+
+health_bridge_add(HB_HYDRATION, 250);        // drank 250 ml
+health_bridge_subtract(HB_HYDRATION, 50);    // 50 ml less after all
+
+health_bridge_log(&(HealthBridgeEntry){      // 30 minutes of exercise that end now
+  .type = HB_EXERCISE, .value = 79 /* EXERCISE_TYPE_WALKING */, .duration_s = 30 * 60 });
+```
+
+No permission, message key or JavaScript is needed, and PebbleKit JS keeps working next to it. A watchapp can name only one companion that receives data, the first one in `apps` that is installed.
+
+Watchapps without C code can send the same data in an AppMessage. See [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+## Supported types
+
+The unit is part of the type. The last column follows [Google's list](https://support.google.com/googlehealth/answer/14506680) of what Google Health reads from Health Connect (December 2026).
+
+| Constant | Unit | Read by Google Health |
+|---|---|---|
+| `HB_HYDRATION` | ml | yes |
+| `HB_CAFFEINE` | mg | nutrition yes, caffeine not mentioned |
+| `HB_ENERGY_INTAKE` | kcal | yes |
+| `HB_WEIGHT` | g | yes |
+| `HB_HEIGHT` | mm | not listed |
+| `HB_BODY_FAT` | 0.01 % | yes |
+| `HB_BODY_TEMPERATURE` | 0.01 °C | yes |
+| `HB_BLOOD_GLUCOSE` | 0.01 mmol/l | yes |
+| `HB_BLOOD_PRESSURE` | mmHg, two values | not listed |
+| `HB_HEART_RATE` | bpm | yes |
+| `HB_RESTING_HEART_RATE` | bpm | yes |
+| `HB_HRV_RMSSD` | 0.01 ms | yes |
+| `HB_OXYGEN_SATURATION` | 0.01 % | yes |
+| `HB_RESPIRATORY_RATE` | 0.01 breaths/min | yes |
+| `HB_VO2_MAX` | 0.01 ml/(kg·min) | yes |
+| `HB_STEPS` | count | yes |
+| `HB_DISTANCE` | m | yes |
+| `HB_FLOORS` | count | yes |
+| `HB_ELEVATION_GAINED` | m | not listed |
+| `HB_ACTIVE_CALORIES` | kcal | yes |
+| `HB_TOTAL_CALORIES` | kcal | yes |
+| `HB_WHEELCHAIR_PUSHES` | count | not listed |
+| `HB_SLEEP` | duration | yes |
+| `HB_EXERCISE` | Health Connect exercise type and duration | yes |
+
+## Build
+
+```bash
+./gradlew testDebugUnitTest assembleRelease
+cc -std=c11 -Iwatch/test -Iwatch watch/test/test_health_bridge.c -o /tmp/t && /tmp/t
+```
+
+The end-to-end test sends data through a simulated Pebble app and reads it back from Health Connect. It needs an emulator without the real Pebble app: install `:simulator` and run `EndToEndTest`, see [`.github/emulator-test.sh`](.github/emulator-test.sh).
+
+Every push runs all tests and also builds an APK, found under **Actions** → run → **Artifacts**.
+
+### Publish a release
+
+Android only installs an update if it is signed with the same key. Create one key, keep a backup, and never commit it:
+
+```bash
+keytool -genkeypair -v -keystore release.jks -alias bridge -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 release.jks
+```
+
+Add these repository secrets under **Settings** → **Secrets and variables** → **Actions**: `SIGNING_KEYSTORE_BASE64` (the output above), `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS` (`bridge`) and `SIGNING_KEY_PASSWORD`. Then raise `versionCode` and `versionName` in `app/build.gradle.kts` and push a tag such as `v1.0.0`. Builds without the secrets are signed with a throwaway key and have to be uninstalled before the next one.
+
+## License
+
+[MIT](LICENSE). Not affiliated with Core Devices, Rebble or Google.
