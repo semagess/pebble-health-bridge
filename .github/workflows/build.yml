@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, emulator-test]
     tags: ["v*"]
   pull_request:
 
@@ -92,4 +92,4 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: bash .github/emulator-test.sh
+          script: sudo apt-get install -y -qq imagemagick >/dev/null; bash .github/emulator-test.sh
