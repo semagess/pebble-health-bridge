@@ -13,7 +13,7 @@ watchapp  →  Pebble app  →  Pebble Health Bridge  →  Health Connect  →  
 - **8 languages:** English, German, French, Spanish, Italian, Portuguese, Simplified and Traditional Chinese. Corrections from native speakers are welcome.
 - **Private:** the app has no internet permission, only writes, and asks before a new watchapp may write.
 
-First supported watchapp: [AquaCave](https://github.com/semagess/Pebble_AquaCave), a water tracker.
+First supported watchapp: [AquaCave](Pebble Time 2: the main screen now shows the app name above the current time.), a water tracker.
 
 ## Install
 
