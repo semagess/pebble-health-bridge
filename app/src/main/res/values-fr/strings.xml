@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pebble Health Bridge</string>
+    <string name="app_name">Health Bridge</string>
     <string name="water_today">Eau aujourd’hui</string>
     <string name="amount_ml">%1$s ml</string>
-    <string name="watchapps">Applications de montre</string>
-    <string name="no_watchapps">Aucune application de montre n’a encore envoyé de données. Enregistrez quelque chose sur votre montre avec une application compatible.</string>
     <string name="recent">Entrées récentes</string>
     <string name="no_entries">Les entrées apparaissent ici dès qu’elles arrivent de la montre.</string>
     <string name="hc_missing">Health Connect est absent</string>
@@ -44,7 +42,7 @@
     <string name="approval_title">Autoriser %1$s à écrire des données de santé ?</string>
     <string name="approval_text">Les entrées sont conservées jusqu’à votre décision.</string>
     <string name="privacy_title">Confidentialité</string>
-    <string name="privacy_text">Pebble Health Bridge reprend les entrées créées par les applications de votre Pebble et les écrit dans Health Connect.\n\nL’application ne fait qu’écrire. Elle ne lit aucune donnée dans Health Connect.\n\nLes entrées sont enregistrées sur ce téléphone. L’application n’a pas d’autorisation d’accès à Internet et n’envoie rien au développeur ni à personne d’autre. D’autres applications, comme Google Health, ne voient les données que si vous l’autorisez dans Health Connect.\n\nVous décidez pour chaque application de montre si elle peut écrire. Désinstaller l’application supprime ses propres données. Les entrées déjà présentes dans Health Connect y restent jusqu’à ce que vous les supprimiez dans Health Connect.</string>
+    <string name="privacy_text">Health Bridge reprend les entrées des applications de votre Pebble et des automatisations que vous créez, et les écrit dans Health Connect.\n\nL’application ne fait qu’écrire. Elle ne lit aucune donnée dans Health Connect.\n\nLes entrées sont enregistrées sur ce téléphone. L’application n’a pas d’autorisation d’accès à Internet et n’envoie rien au développeur ni à personne d’autre. D’autres applications, comme Google Health, ne voient les données que si vous l’autorisez dans Health Connect.\n\nVous décidez pour chaque source si elle peut écrire. Désinstaller l’application supprime ses propres données. Les entrées déjà présentes dans Health Connect y restent jusqu’à ce que vous les supprimiez dans Health Connect.</string>
     <string name="type_hydration">Eau</string>
     <string name="type_caffeine">Caféine</string>
     <string name="type_energy_intake">Énergie consommée</string>
@@ -69,4 +67,16 @@
     <string name="type_wheelchair">Poussées en fauteuil roulant</string>
     <string name="type_sleep">Sommeil</string>
     <string name="type_exercise">Entraînement</string>
+    <string name="sources">Sources</string>
+    <string name="no_sources">Rien n’a encore envoyé de données. Enregistrez quelque chose sur votre montre avec une application compatible, ou ajoutez une automatisation.</string>
+    <string name="add_automation">Ajouter une automatisation</string>
+    <string name="automation_name">Nom, par exemple Tasker</string>
+    <string name="create">Créer</string>
+    <string name="cancel">Annuler</string>
+    <string name="automation_kind">Automatisation</string>
+    <string name="copy_key">Copier la clé</string>
+    <string name="key_title">Clé pour %1$s</string>
+    <string name="automation_help">Dans Tasker ou MacroDroid, envoyez un intent de diffusion (broadcast) :\nAction : de.gessm.healthbridge.ADD\nPaquet : de.gessm.healthbridge\nExtras : key, type (par exemple hydration) et value (par exemple 250).\nTous les types sont listés dans le README sur GitHub.</string>
+    <string name="done">Terminé</string>
+    <string name="key_copied">Clé copiée</string>
 </resources>

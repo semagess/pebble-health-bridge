@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pebble Health Bridge</string>
+    <string name="app_name">Health Bridge</string>
     <string name="water_today">今日饮水</string>
     <string name="amount_ml">%1$s 毫升</string>
-    <string name="watchapps">手表应用</string>
-    <string name="no_watchapps">还没有手表应用发送数据。请在手表上用支持此桥接的应用记录一条数据。</string>
     <string name="recent">最近记录</string>
     <string name="no_entries">手表传来的记录会立即显示在这里。</string>
     <string name="hc_missing">缺少 Health Connect</string>
@@ -44,7 +42,7 @@
     <string name="approval_title">允许 %1$s 写入健康数据吗？</string>
     <string name="approval_text">在您决定之前，记录会一直保留。</string>
     <string name="privacy_title">隐私</string>
-    <string name="privacy_text">Pebble Health Bridge 接收您的 Pebble 上手表应用创建的记录，并将其写入 Health Connect。\n\n本应用只写入数据，不会从 Health Connect 读取数据。\n\n记录保存在此手机上。本应用没有联网权限，不会向开发者或其他任何人发送任何内容。只有当您在 Health Connect 中允许时，Google Health 等其他应用才能看到这些数据。\n\n您可以决定每个手表应用是否可以写入。卸载本应用会删除其自身存储的数据。已写入 Health Connect 的记录会一直保留，直到您在 Health Connect 中将其删除。</string>
+    <string name="privacy_text">Health Bridge 接收您的 Pebble 手表应用和您创建的自动化所产生的记录，并将其写入 Health Connect。\n\n本应用只写入数据，不会从 Health Connect 读取数据。\n\n记录保存在此手机上。本应用没有联网权限，不会向开发者或其他任何人发送任何内容。只有当您在 Health Connect 中允许时，Google Health 等其他应用才能看到这些数据。\n\n您可以决定每个来源是否可以写入。卸载本应用会删除其自身存储的数据。已写入 Health Connect 的记录会一直保留，直到您在 Health Connect 中将其删除。</string>
     <string name="type_hydration">饮水</string>
     <string name="type_caffeine">咖啡因</string>
     <string name="type_energy_intake">摄入能量</string>
@@ -69,4 +67,16 @@
     <string name="type_wheelchair">轮椅推动次数</string>
     <string name="type_sleep">睡眠</string>
     <string name="type_exercise">锻炼</string>
+    <string name="sources">数据来源</string>
+    <string name="no_sources">还没有任何来源发送数据。请在手表上用支持的应用记录数据，或添加一个自动化。</string>
+    <string name="add_automation">添加自动化</string>
+    <string name="automation_name">名称，例如 Tasker</string>
+    <string name="create">创建</string>
+    <string name="cancel">取消</string>
+    <string name="automation_kind">自动化</string>
+    <string name="copy_key">复制密钥</string>
+    <string name="key_title">%1$s 的密钥</string>
+    <string name="automation_help">在 Tasker 或 MacroDroid 中发送广播 Intent：\n操作：de.gessm.healthbridge.ADD\n软件包：de.gessm.healthbridge\nExtras：key、type（例如 hydration）和 value（例如 250）。\n所有数据类型见 GitHub 上的 README。</string>
+    <string name="done">完成</string>
+    <string name="key_copied">已复制密钥</string>
 </resources>

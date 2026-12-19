@@ -87,4 +87,20 @@ class EndToEndTest {
         send(item(1, 300))
         waitFor("removed") { amounts().isEmpty() }
     }
+
+    /** Broadcast from the shell, like Tasker does. */
+    @Test
+    fun automationsNeedTheirKey() = runBlocking {
+        shell("pm grant ${context.packageName} android.permission.health.WRITE_HYDRATION")
+        val key = db.createAutomation("Tasker")
+        fun broadcast(key: String, value: Int, subtract: Boolean = false) = shell(
+            "am broadcast -a de.gessm.healthbridge.ADD -p ${context.packageName} " +
+                "--es key $key --es type hydration --es value $value --es subtract $subtract",
+        )
+        broadcast("wrong-key", 111)
+        broadcast(key, 150)
+        waitFor("written") { amounts() == listOf(150) }
+        broadcast(key, 150, subtract = true)
+        waitFor("removed again") { amounts().isEmpty() }
+    }
 }

@@ -69,6 +69,16 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Entries from Tasker, MacroDroid, Home Assistant and others. Each needs a key. -->
+        <receiver
+            android:name=".AutomationReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="de.gessm.healthbridge.ADD" />
+            </intent-filter>
+        </receiver>
+
         <!-- PebbleKit checks that calls come from the Pebble app. -->
         <service
             android:name=".WatchListenerService"

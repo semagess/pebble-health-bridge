@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pebble Health Bridge</string>
+    <string name="app_name">Health Bridge</string>
     <string name="water_today">Water today</string>
     <string name="amount_ml">%1$s ml</string>
-    <string name="watchapps">Watchapps</string>
-    <string name="no_watchapps">No watchapp has sent data yet. Log something on your watch with an app that supports this bridge.</string>
     <string name="recent">Recent entries</string>
     <string name="no_entries">Entries appear here as soon as they arrive from the watch.</string>
     <string name="hc_missing">Health Connect is missing</string>
@@ -44,7 +42,7 @@
     <string name="approval_title">Allow %1$s to write health data?</string>
     <string name="approval_text">Entries are kept until you decide.</string>
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_text">Pebble Health Bridge takes entries that watchapps on your Pebble create and writes them to Health Connect.\n\nIt only writes. It does not read data from Health Connect.\n\nEntries are stored on this phone. The app has no internet permission and sends nothing to the developer or anyone else. Other apps, such as Google Health, only see the data if you allow them to in Health Connect.\n\nYou decide for each watchapp whether it may write. Uninstalling the app deletes its own storage. Entries already in Health Connect stay there until you delete them in Health Connect.</string>
+    <string name="privacy_text">Health Bridge takes entries from watchapps on your Pebble and from automations you set up, and writes them to Health Connect.\n\nIt only writes. It does not read data from Health Connect.\n\nEntries are stored on this phone. The app has no internet permission and sends nothing to the developer or anyone else. Other apps, such as Google Health, only see the data if you allow them to in Health Connect.\n\nYou decide for each source whether it may write. Uninstalling the app deletes its own storage. Entries already in Health Connect stay there until you delete them in Health Connect.</string>
     <string name="type_hydration">Water</string>
     <string name="type_caffeine">Caffeine</string>
     <string name="type_energy_intake">Energy eaten</string>
@@ -69,4 +67,16 @@
     <string name="type_wheelchair">Wheelchair pushes</string>
     <string name="type_sleep">Sleep</string>
     <string name="type_exercise">Workout</string>
+    <string name="sources">Sources</string>
+    <string name="no_sources">Nothing has sent data yet. Log something on your watch with a supported watchapp, or add an automation.</string>
+    <string name="add_automation">Add automation</string>
+    <string name="automation_name">Name, for example Tasker</string>
+    <string name="create">Create</string>
+    <string name="cancel">Cancel</string>
+    <string name="automation_kind">Automation</string>
+    <string name="copy_key">Copy key</string>
+    <string name="key_title">Key for %1$s</string>
+    <string name="automation_help">In Tasker or MacroDroid, send a broadcast intent:\nAction: de.gessm.healthbridge.ADD\nPackage: de.gessm.healthbridge\nExtras: key, type (for example hydration) and value (for example 250).\nAll types are listed in the README on GitHub.</string>
+    <string name="done">Done</string>
+    <string name="key_copied">Key copied</string>
 </resources>

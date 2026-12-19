@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pebble Health Bridge</string>
+    <string name="app_name">Health Bridge</string>
     <string name="water_today">Wasser heute</string>
     <string name="amount_ml">%1$s ml</string>
-    <string name="watchapps">Watchapps</string>
-    <string name="no_watchapps">Noch keine Watchapp hat Daten gesendet. Trage auf der Uhr etwas in einer App ein, die diese Bridge unterstützt.</string>
     <string name="recent">Letzte Einträge</string>
     <string name="no_entries">Einträge erscheinen hier, sobald sie von der Uhr ankommen.</string>
     <string name="hc_missing">Health Connect fehlt</string>
@@ -44,7 +42,7 @@
     <string name="approval_title">Darf %1$s Gesundheitsdaten schreiben?</string>
     <string name="approval_text">Einträge bleiben gespeichert, bis du entscheidest.</string>
     <string name="privacy_title">Datenschutz</string>
-    <string name="privacy_text">Pebble Health Bridge übernimmt Einträge, die Watchapps auf deiner Pebble erstellen, und schreibt sie in Health Connect.\n\nDie App schreibt nur. Sie liest keine Daten aus Health Connect.\n\nEinträge werden auf diesem Telefon gespeichert. Die App hat keine Internetberechtigung und sendet nichts an den Entwickler oder an andere. Weitere Apps wie Google Health sehen die Daten nur, wenn du es in Health Connect erlaubst.\n\nDu entscheidest für jede Watchapp, ob sie schreiben darf. Beim Deinstallieren wird der Speicher der App gelöscht. Einträge, die schon in Health Connect stehen, bleiben dort, bis du sie in Health Connect löschst.</string>
+    <string name="privacy_text">Health Bridge übernimmt Einträge von Watchapps auf deiner Pebble und von Automationen, die du anlegst, und schreibt sie in Health Connect.\n\nDie App schreibt nur. Sie liest keine Daten aus Health Connect.\n\nEinträge werden auf diesem Telefon gespeichert. Die App hat keine Internetberechtigung und sendet nichts an den Entwickler oder an andere. Weitere Apps wie Google Health sehen die Daten nur, wenn du es in Health Connect erlaubst.\n\nDu entscheidest für jede Quelle, ob sie schreiben darf. Beim Deinstallieren wird der Speicher der App gelöscht. Einträge, die schon in Health Connect stehen, bleiben dort, bis du sie in Health Connect löschst.</string>
     <string name="type_hydration">Wasser</string>
     <string name="type_caffeine">Koffein</string>
     <string name="type_energy_intake">Aufgenommene Energie</string>
@@ -69,4 +67,16 @@
     <string name="type_wheelchair">Rollstuhl-Schübe</string>
     <string name="type_sleep">Schlaf</string>
     <string name="type_exercise">Training</string>
+    <string name="sources">Quellen</string>
+    <string name="no_sources">Noch hat nichts Daten gesendet. Trage auf der Uhr etwas in einer unterstützten Watchapp ein oder lege eine Automation an.</string>
+    <string name="add_automation">Automation hinzufügen</string>
+    <string name="automation_name">Name, zum Beispiel Tasker</string>
+    <string name="create">Anlegen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="automation_kind">Automation</string>
+    <string name="copy_key">Schlüssel kopieren</string>
+    <string name="key_title">Schlüssel für %1$s</string>
+    <string name="automation_help">Sende in Tasker oder MacroDroid einen Broadcast-Intent:\nAktion: de.gessm.healthbridge.ADD\nPaket: de.gessm.healthbridge\nExtras: key, type (zum Beispiel hydration) und value (zum Beispiel 250).\nAlle Datenarten stehen im README auf GitHub.</string>
+    <string name="done">Fertig</string>
+    <string name="key_copied">Schlüssel kopiert</string>
 </resources>

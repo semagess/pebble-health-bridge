@@ -1,6 +1,11 @@
 package de.gessm.healthbridge
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.os.PersistableBundle
+import android.widget.Toast
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -25,6 +30,7 @@ import de.gessm.healthbridge.ui.BridgeActions
 import de.gessm.healthbridge.ui.BridgeScreen
 import de.gessm.healthbridge.ui.BridgeTheme
 import de.gessm.healthbridge.ui.HealthConnectStatus
+import de.gessm.healthbridge.ui.ShownKey
 import de.gessm.healthbridge.ui.UiState
 import io.rebble.pebblekit2.client.DefaultPebbleAndroidAppPicker
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +45,7 @@ import kotlin.random.Random
 
 class MainActivity : ComponentActivity(), BridgeActions {
     private val state = MutableStateFlow(UiState())
+    private val shownKey = MutableStateFlow<ShownKey?>(null)
     private val db by lazy { BridgeDb.get(this) }
 
     private val requestHealth =
@@ -55,7 +62,8 @@ class MainActivity : ComponentActivity(), BridgeActions {
         lifecycleScope.launch { db.changes.collect { load() } }
         setContent {
             val ui by state.collectAsStateWithLifecycle()
-            BridgeTheme { BridgeScreen(ui, this) }
+            val key by shownKey.collectAsStateWithLifecycle()
+            BridgeTheme { BridgeScreen(ui, key, this) }
         }
     }
 
@@ -156,6 +164,39 @@ class MainActivity : ComponentActivity(), BridgeActions {
                 .array()
             BridgeEngine(db).ingest(TEST_APP, "phone", item)
             SyncWorker.enqueue(this@MainActivity)
+        }
+    }
+
+    override fun createAutomation(name: String) {
+        val label = name.ifEmpty { getString(R.string.automation_kind) }
+        lifecycleScope.launch {
+            val key = withContext(Dispatchers.IO) { db.createAutomation(label) }
+            shownKey.value = ShownKey(label, key)
+        }
+    }
+
+    override fun showKey(uuid: String) {
+        lifecycleScope.launch {
+            val key = withContext(Dispatchers.IO) { db.keyFor(uuid) } ?: return@launch
+            shownKey.value = ShownKey(db.appName(uuid) ?: uuid, key)
+        }
+    }
+
+    override fun hideKey() {
+        shownKey.value = null
+    }
+
+    override fun copy(text: String) {
+        val clip = ClipData.newPlainText(getString(R.string.copy_key), text)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Keeps the key out of clipboard previews. Android shows its own confirmation.
+            clip.description.extras = PersistableBundle().apply {
+                putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+            }
+        }
+        getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            Toast.makeText(this, R.string.key_copied, Toast.LENGTH_SHORT).show()
         }
     }
 

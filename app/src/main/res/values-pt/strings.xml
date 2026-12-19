@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pebble Health Bridge</string>
+    <string name="app_name">Health Bridge</string>
     <string name="water_today">Água hoje</string>
     <string name="amount_ml">%1$s ml</string>
-    <string name="watchapps">Apps do relógio</string>
-    <string name="no_watchapps">Nenhuma app do relógio enviou dados ainda. Registe algo no relógio com uma app compatível.</string>
     <string name="recent">Registos recentes</string>
     <string name="no_entries">Os registos aparecem aqui assim que chegam do relógio.</string>
     <string name="hc_missing">Falta o Health Connect</string>
@@ -44,7 +42,7 @@
     <string name="approval_title">Permitir que %1$s escreva dados de saúde?</string>
     <string name="approval_text">Os registos são guardados até decidir.</string>
     <string name="privacy_title">Privacidade</string>
-    <string name="privacy_text">O Pebble Health Bridge recebe os registos criados pelas apps do seu Pebble e escreve-os no Health Connect.\n\nA app só escreve. Não lê dados do Health Connect.\n\nOs registos são guardados neste telemóvel. A app não tem permissão de acesso à Internet e não envia nada ao programador nem a mais ninguém. Outras apps, como o Google Health, só veem os dados se o permitir no Health Connect.\n\nDecide para cada app do relógio se pode escrever. Ao desinstalar a app, os dados guardados por ela são apagados. Os registos que já estão no Health Connect ficam lá até os eliminar no Health Connect.</string>
+    <string name="privacy_text">O Health Bridge recebe os registos das apps do seu Pebble e das automações que criar, e escreve-os no Health Connect.\n\nA app só escreve. Não lê dados do Health Connect.\n\nOs registos são guardados neste telemóvel. A app não tem permissão de acesso à Internet e não envia nada ao programador nem a mais ninguém. Outras apps, como o Google Health, só veem os dados se o permitir no Health Connect.\n\nDecide para cada origem se pode escrever. Ao desinstalar a app, os dados guardados por ela são apagados. Os registos que já estão no Health Connect ficam lá até os eliminar no Health Connect.</string>
     <string name="type_hydration">Água</string>
     <string name="type_caffeine">Cafeína</string>
     <string name="type_energy_intake">Energia ingerida</string>
@@ -69,4 +67,16 @@
     <string name="type_wheelchair">Impulsos em cadeira de rodas</string>
     <string name="type_sleep">Sono</string>
     <string name="type_exercise">Treino</string>
+    <string name="sources">Origens</string>
+    <string name="no_sources">Ainda nada enviou dados. Registe algo no relógio com uma app compatível ou adicione uma automação.</string>
+    <string name="add_automation">Adicionar automação</string>
+    <string name="automation_name">Nome, por exemplo Tasker</string>
+    <string name="create">Criar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="automation_kind">Automação</string>
+    <string name="copy_key">Copiar chave</string>
+    <string name="key_title">Chave para %1$s</string>
+    <string name="automation_help">No Tasker ou MacroDroid, envie um intent de difusão (broadcast):\nAção: de.gessm.healthbridge.ADD\nPacote: de.gessm.healthbridge\nExtras: key, type (por exemplo hydration) e value (por exemplo 250).\nTodos os tipos estão no README no GitHub.</string>
+    <string name="done">Concluído</string>
+    <string name="key_copied">Chave copiada</string>
 </resources>

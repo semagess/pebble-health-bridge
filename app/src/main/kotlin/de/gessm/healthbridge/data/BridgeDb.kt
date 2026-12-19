@@ -5,6 +5,8 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.util.Base64
+import de.gessm.healthbridge.core.Automation
 import de.gessm.healthbridge.core.AppState
 import de.gessm.healthbridge.core.Entry
 import de.gessm.healthbridge.core.EntryState
@@ -14,11 +16,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-data class WatchappRow(val uuid: String, val name: String?, val state: AppState, val entries: Int)
+data class WatchappRow(val uuid: String, val name: String?, val state: AppState, val entries: Int) {
+    val isAutomation get() = Automation.isAutomation(uuid)
+}
 
 /** Outbox between the watch and Health Connect. Data stays here until it has been written. */
 class BridgeDb private constructor(context: Context) :
-    SQLiteOpenHelper(context.applicationContext, "bridge.db", null, 1), EntryStore {
+    SQLiteOpenHelper(context.applicationContext, "bridge.db", null, 2), EntryStore {
 
     private val _changes = MutableStateFlow(0)
 
@@ -38,9 +42,17 @@ class BridgeDb private constructor(context: Context) :
         )
         db.execSQL("CREATE INDEX entries_state ON entries (state)")
         db.execSQL("CREATE INDEX entries_time ON entries (app, type, end_sec)")
+        createKeys(db)
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) createKeys(db)
+    }
+
+    /** Version 2: one secret key per automation. */
+    private fun createKeys(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE keys (key TEXT PRIMARY KEY, app TEXT NOT NULL)")
+    }
 
     override fun <T> transaction(block: () -> T): T {
         val db = writableDatabase
@@ -91,6 +103,42 @@ class BridgeDb private constructor(context: Context) :
                 )
             }
         }
+    }
+
+    // --- Automations --------------------------------------------------------------------------
+
+    /** Creates an allowed automation source and returns its key. */
+    fun createAutomation(name: String): String = transaction {
+        val uuid = Automation.SOURCE_PREFIX + randomText(6)
+        val key = randomText(18)
+        writableDatabase.insertOrThrow("apps", null, ContentValues().apply {
+            put("uuid", uuid)
+            put("name", name)
+            put("state", AppState.ALLOWED.name)
+        })
+        writableDatabase.insertOrThrow("keys", null, ContentValues().apply {
+            put("key", key)
+            put("app", uuid)
+        })
+        key
+    }
+
+    fun keyFor(uuid: String): String? =
+        readableDatabase.rawQuery("SELECT key FROM keys WHERE app = ?", arrayOf(uuid)).use {
+            if (it.moveToFirst()) it.getString(0) else null
+        }
+
+    fun sourceForKey(key: String): String? = if (key.isEmpty()) {
+        null
+    } else {
+        readableDatabase.rawQuery("SELECT app FROM keys WHERE key = ?", arrayOf(key)).use {
+            if (it.moveToFirst()) it.getString(0) else null
+        }
+    }
+
+    private fun randomText(bytes: Int): String {
+        val raw = ByteArray(bytes).also { java.security.SecureRandom().nextBytes(it) }
+        return Base64.encodeToString(raw, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
     }
 
     fun apps(): List<WatchappRow> = readableDatabase.rawQuery(

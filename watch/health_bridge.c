@@ -1,4 +1,4 @@
-// Pebble Health Bridge, watch side. Wire format: docs/PROTOCOL.md
+// Health Bridge, watch side. Wire format: docs/PROTOCOL.md
 // SPDX-License-Identifier: MIT
 #include "health_bridge.h"
 

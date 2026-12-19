@@ -1,31 +1,65 @@
-# Pebble Health Bridge
+# Health Bridge
 
-Send health data from any Pebble watchapp to Android's Health Connect, and from there to Google Health and other apps.
+Send health data from Pebble watchapps and from automations such as Tasker to Android's Health Connect, and from there to Google Health and other apps. Formerly *Health Bridge*.
 
 ```
-watchapp  →  Pebble app  →  Pebble Health Bridge  →  Health Connect  →  Google Health
+Pebble watchapp  →  Pebble app  ─┐
+Tasker, MacroDroid, Home Assistant ─┴→  Health Bridge  →  Health Connect  →  Google Health
 ```
 
 - **For watchapp developers:** copy two C files, add a few lines to `package.json`, call `health_bridge_add(HB_HYDRATION, 250)`.
+- **For automations:** one broadcast intent with a key, a type and a value.
 - **Works offline:** entries made without a phone are kept on the watch and sent later with their original time.
 - **Corrections:** an amount can be taken back, and the record in Health Connect shrinks or disappears.
 - **No duplicates:** repeated deliveries are recognised.
 - **8 languages:** English, German, French, Spanish, Italian, Portuguese, Simplified and Traditional Chinese. Corrections from native speakers are welcome.
-- **Private:** the app has no internet permission, only writes, and asks before a new watchapp may write.
+- **Private:** the app has no internet permission, only writes, and every source needs your approval.
 
 First supported watchapp: [AquaCave](https://apps.repebble.com/5154b0840c7747f7aba1053e), a water tracker.
 
 ## Install
 
-Requires Android 9 or later, Health Connect (built into Android 14 and later) and a current version of the [Pebble app](https://github.com/coredevices/mobileapp).
+Requires Android 9 or later and Health Connect (built into Android 14 and later). Pebble watchapps also need a current version of the [Pebble app](https://github.com/coredevices/mobileapp).
 
 1. Download the APK from [Releases](https://github.com/semagess/pebble-health-bridge/releases) and install it.
-2. Open Pebble Health Bridge and allow writing to Health Connect.
-3. Log something in a supported watchapp. If the Pebble app asks whether the watchapp may use the bridge, allow it.
-4. Open Pebble Health Bridge again and allow the watchapp.
-5. In the Google Health app, open **Connections**, then **Partner apps**, set up the sync with Health Connect and select the data types.
+2. Open Health Bridge and allow writing to Health Connect.
+3. Log something in a supported watchapp. If the Pebble app asks whether the watchapp may use the bridge, allow it. Then open Health Bridge again and allow the watchapp.
+4. In the Google Health app, open **Connections**, then **Partner apps**, set up the sync with Health Connect and select the data types.
 
 Steps, heart rate, sleep and workouts recorded by the watch itself do not need this bridge. The Pebble app has its own setting, *Sync to Health Connect*.
+
+## Automations
+
+In Health Bridge, tap **Add automation** and give it a name. The app shows a key, which every entry of that automation must carry. Switching the automation off in the app blocks its key.
+
+Send a broadcast intent:
+
+| | |
+|---|---|
+| Action | `de.gessm.healthbridge.ADD` |
+| Package | `de.gessm.healthbridge` |
+
+| Extra | Required | Meaning |
+|---|---|---|
+| `key` | yes | the key shown in the app |
+| `type` | yes | a name from the table below in lower case, such as `hydration` or `resting_heart_rate`, or its number |
+| `value` | yes, except for `sleep` | in the unit of the type, decimals are rounded |
+| `value2` | for `blood_pressure` | diastolic pressure |
+| `end` | no | Unix time in seconds, default now |
+| `duration` | no | seconds before `end`, needed for `sleep` and `exercise` |
+| `subtract` | no | `true` takes an amount back, see the watch library |
+| `automatic` | no | `true` marks a measurement by a sensor instead of a manual entry |
+
+**Tasker:** action *System → Send Intent*, Action and Package as above, Target *Broadcast Receiver*, extras one per field, for example `key:YOUR_KEY`, `type:hydration`, `value:250`. **MacroDroid:** action *Send Intent* with the same values. **Home Assistant:** the Android companion app can send broadcast intents with the notification command `command_broadcast_intent`.
+
+Test from a computer:
+
+```bash
+adb shell am broadcast -a de.gessm.healthbridge.ADD -p de.gessm.healthbridge \
+  --es key YOUR_KEY --es type hydration --es value 250
+```
+
+Entries appear in Health Bridge under *Recent entries*. If one is not accepted, the reason is shown there.
 
 ## Add it to your watchapp
 

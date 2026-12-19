@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "pebble-health-bridge"
+rootProject.name = "health-bridge"
 include(":app")
 include(":simulator")
